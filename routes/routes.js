@@ -1,6 +1,7 @@
 // WTC Tielt — lijst van routes op de pagina Ritten.
 //
-// De routes staan per groep: "A & B", "B1" of "C".
+// De routes staan per groep: "A", "B", "B1" of "C".
+// Een route met groep "A & B" verschijnt bij Groep A én bij Groep B (zelfde kaart en GPX).
 // Met "datum" (jjjj-mm-dd) hoort een route bij een ritdag hieronder.
 // Een ritdag zonder route toont "Route volgt nog."
 //

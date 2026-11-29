@@ -24,7 +24,9 @@
   // Routes (pagina Ritten): per groep uit routes/routes.js, met GPX-download
   var routesList = document.getElementById('routes-list');
   if (routesList) {
-    var routeGroups = ['A & B', 'B1', 'C'];
+    var routeGroups = ['A', 'B', 'B1', 'C'];
+    // Een route voor "A & B" staat zowel bij Groep A als bij Groep B
+    var hoortBij = function (r, g) { return r.groep === g || (r.groep === 'A & B' && (g === 'A' || g === 'B')); };
     var routes = (window.WTC_ROUTES || []).filter(function (r) { return r && r.naam && r.bestand; });
 
     // Kleine kaart van het GPX-bestand (Leaflet + OpenStreetMap)
@@ -125,9 +127,9 @@
 
     var renderGroups = function (items, target, emptyText) {
       routeGroups.forEach(function (g) {
-        routeGroup('Groep ' + g, items.filter(function (r) { return r.groep === g; }), target, emptyText);
+        routeGroup('Groep ' + g, items.filter(function (r) { return hoortBij(r, g); }), target, emptyText);
       });
-      var others = items.filter(function (r) { return routeGroups.indexOf(r.groep) === -1; });
+      var others = items.filter(function (r) { return !routeGroups.some(function (g) { return hoortBij(r, g); }); });
       if (others.length) routeGroup('Andere routes', others, target);
     };
 
@@ -189,7 +191,7 @@
         losTitle.className = 'ride-extra-title';
         losTitle.textContent = 'Andere routes';
         var losGrid = document.createElement('div');
-        losGrid.className = 'grid grid-3';
+        losGrid.className = 'grid grid-4';
         routesList.parentNode.appendChild(losTitle);
         routesList.parentNode.appendChild(losGrid);
         renderGroups(los, losGrid);
