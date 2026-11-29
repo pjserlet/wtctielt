@@ -237,6 +237,22 @@ p { margin: 0 0 1em; }
 }
 .page-hero h1 { max-width: 16ch; }
 .page-hero .lead { font-size: 1.15rem; color: var(--ink-2); max-width: 640px; }
+/* Over ons: clubtrui (achterkant) rechts in de paginakop */
+.page-hero-jersey { padding: 48px 0 32px; }
+.page-hero-jersey .container { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; }
+.page-jersey {
+  display: block; width: min(30vw, 340px); height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 76%, transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 76%, transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-composite: intersect;
+}
+:root[data-theme="dark"] .page-jersey { filter: drop-shadow(0 14px 30px rgba(0, 87, 255, .3)); }
+@media (max-width: 860px) {
+  .page-hero-jersey { padding: 80px 0 56px; }
+  .page-hero-jersey .container { grid-template-columns: 1fr; }
+  .page-hero-jersey picture { display: none; }
+}
 
 /* ===========  Sections  =========== */
 .section { padding: 80px 0; }
