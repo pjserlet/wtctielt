@@ -561,6 +561,27 @@
     });
   });
 
+  // Sponsorbanner boven de voettekst, op elke pagina
+  var siteFooter = document.querySelector('.site-footer');
+  var bannerSponsors = (window.WTC_SPONSORS || []).filter(function (s) { return s && s.naam && s.logo; });
+  if (siteFooter && bannerSponsors.length) {
+    var banner = el('div', 'container footer-sponsors');
+    banner.appendChild(el('p', 'footer-title', 'Met dank aan onze sponsors'));
+    var strip = el('div', 'footer-sponsor-list');
+    bannerSponsors.forEach(function (s) {
+      var item = s.link ? el('a', 'footer-sponsor') : el('div', 'footer-sponsor');
+      if (s.link) { item.href = s.link; item.target = '_blank'; item.rel = 'noopener'; }
+      var img = document.createElement('img');
+      img.src = 'sponsors/' + encodeURIComponent(s.logo);
+      img.alt = s.naam;
+      img.loading = 'lazy';
+      item.appendChild(img);
+      strip.appendChild(item);
+    });
+    banner.appendChild(strip);
+    siteFooter.insertBefore(banner, siteFooter.firstChild);
+  }
+
   // Footer year
   // Aanmeldformulier via Formspree (zonder pagina te verlaten)
   var joinForm = document.getElementById('join-form');
