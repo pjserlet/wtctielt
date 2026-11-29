@@ -184,6 +184,18 @@ p { margin: 0 0 1em; }
   mix-blend-mode: overlay;
 }
 .hero-inner { position: relative; max-width: 820px; }
+/* Clubtrui rechtsboven in de hero (alleen op brede schermen) */
+.hero-jersey-wrap { position: absolute; inset: 0; pointer-events: none; }
+.hero-jersey {
+  position: absolute; top: 40px; right: 0;
+  width: min(36vw, 440px); height: auto;
+  filter: drop-shadow(0 16px 36px rgba(0, 87, 255, .3));
+  -webkit-mask-image: radial-gradient(ellipse 58% 62% at 52% 42%, #000 62%, transparent 100%);
+          mask-image: radial-gradient(ellipse 58% 62% at 52% 42%, #000 62%, transparent 100%);
+}
+@media (min-width: 961px) { .hero-inner { max-width: 560px; margin-left: max(0px, calc((100% - var(--container)) / 2)); } }
+@media (max-width: 1100px) { .hero-jersey { width: 360px; } }
+@media (max-width: 960px) { .hero-jersey-wrap { display: none; } }
 .hero h1 { color: #fff; }
 .hero .lead { font-size: 1.2rem; color: rgba(255,255,255,.85); max-width: 640px; margin-top: 1.2rem; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
