@@ -561,8 +561,9 @@
     });
   });
 
-  // Sponsorbanner boven de voettekst, op elke pagina
-  var siteFooter = document.querySelector('.site-footer');
+  // Sponsorbanner boven de voettekst, op elke pagina behalve Home en Sponsors
+  // (die tonen de sponsors al in de inhoud)
+  var siteFooter = document.getElementById('sponsors-list') || document.getElementById('sponsors-preview') ? null : document.querySelector('.site-footer');
   var bannerSponsors = (window.WTC_SPONSORS || []).filter(function (s) { return s && s.naam && s.logo; });
   if (siteFooter && bannerSponsors.length) {
     var banner = el('div', 'container footer-sponsors');
