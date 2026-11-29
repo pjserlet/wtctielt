@@ -988,3 +988,16 @@ p a:not(.btn), li a:not(.btn), .small a { text-decoration: underline; text-under
 :root:not([data-theme="dark"]) .cta-inner h2 { color: var(--heading); }
 :root:not([data-theme="dark"]) .cta-banner .eyebrow { background: #fff; color: var(--blue); }
 :root:not([data-theme="dark"]) .cta-inner p { color: var(--ink-2); }
+
+/* ===========  Licht thema: voettekst (op alle pagina's)  =========== */
+:root:not([data-theme="dark"]) .site-footer { background: var(--bg-alt); color: var(--ink-2); border-top: 1px solid var(--line); }
+:root:not([data-theme="dark"]) .brand-footer .brand-name { color: var(--heading); }
+:root:not([data-theme="dark"]) .footer-grid .footer-title,
+:root:not([data-theme="dark"]) .footer-sponsors .footer-title { color: var(--heading); }
+:root:not([data-theme="dark"]) .footer-links a { color: var(--ink-2); }
+:root:not([data-theme="dark"]) .footer-links a:hover { color: var(--blue); }
+:root:not([data-theme="dark"]) .site-footer .muted { color: var(--ink-2); }
+:root:not([data-theme="dark"]) .footer-bottom { border-top-color: var(--line); color: var(--ink-2); }
+:root:not([data-theme="dark"]) .footer-bottom a { color: var(--ink-2); }
+:root:not([data-theme="dark"]) .footer-sponsors { border-bottom-color: var(--line); }
+:root:not([data-theme="dark"]) .footer-sponsor { border: 1px solid var(--line); }
