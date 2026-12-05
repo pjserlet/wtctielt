@@ -638,3 +638,8 @@
     yearEl.textContent = new Date().getFullYear();
   }
 })();
+
+// Clubkledij: tik op een foto om de achterkant te tonen (touchscreens)
+document.querySelectorAll('.kit-img').forEach(function (el) {
+  el.addEventListener('click', function () { el.classList.toggle('show-back'); });
+});
