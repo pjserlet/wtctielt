@@ -52,8 +52,8 @@ window.WTC_ROUTES = [
     groep: "B1",
     naam: "Tielt – Bellem",
     bestand: "WTC Tielt - Bellem.gpx",
-    afstand: "77 km",
-    hoogtemeters: "244 hm",
+    afstand: "60 km",
+    hoogtemeters: "300 hm",
     ritverantwoordelijke: "Frederik Heinderson"
   },
   {
@@ -61,8 +61,8 @@ window.WTC_ROUTES = [
     groep: "C",
     naam: "Tielt – Landegem",
     bestand: "WTC Tielt - Landegem.gpx",
-    afstand: "60 km",
-    hoogtemeters: "180 hm",
+    afstand: "76 km",
+    hoogtemeters: "410 hm",
     ritverantwoordelijke: "Nog te bepalen"
   }
 ];
