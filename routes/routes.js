@@ -31,12 +31,21 @@ window.WTC_RITDAGEN = [
 window.WTC_ROUTES = [
   {
     datum: "2027-03-07",
-    groep: "A & B",
+    groep: "A",
     naam: "Tielt – Moerkerke",
     bestand: "WTC Tielt - Moerkerke.gpx",
     afstand: "88 km",
     hoogtemeters: "250 hm",
     ritverantwoordelijke: "Jakob Verkest"
+  },
+  {
+    datum: "2027-03-07",
+    groep: "B",
+    naam: "Tielt – Waregem",
+    bestand: "WTC Tielt - Waregem.gpx",
+    afstand: "76 km",
+    hoogtemeters: "560 hm",
+    ritverantwoordelijke: "Pieter-Jan Serlet"
   },
   {
     datum: "2027-03-07",
