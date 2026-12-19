@@ -22,7 +22,7 @@ window.WTC_NEWSLETTER = {
     {
       datum: "2026-11-16",
       titel: "Nieuwsbrief november 2026",
-      tekst: "Vernieuwen lidgeld\n- Lidgeld 2027: 70 euro\n- Storten op het clubrekeningnummer BE54 9735 1392 2097\n- Graag vóór 15 december 2026, dan ben je verzekerd vanaf 1 januari 2027\n\nKledij\n- Wie wenst, kan extra kledij bestellen via arnechevrolet@hotmail.com\n  - gebruik de bestelbon\n  - of geef de items door via mail\n- Deadline: 19 december 2026\n  - betalen via de clubrekening BE54 9735 1392 2097\n  - enkel de betaalde kledij wordt besteld",
+      tekst: "Vernieuwen lidgeld\n- Lidgeld 2027: 70 euro\n- Storten op het clubrekeningnummer BE54973513922097\n- Graag vóór 15 december 2026, dan ben je verzekerd vanaf 1 januari 2027\n\nKledij\n- Wie wenst, kan extra kledij bestellen via arnechevrolet@hotmail.com\n  - gebruik de bestelbon\n  - of geef de items door via mail\n- Deadline: 19 december 2026\n  - betalen via de clubrekening BE54973513922097\n  - enkel de betaalde kledij wordt besteld",
       bijlagen: [
         { titel: "Download de bestelbon (Excel)", bestand: "Bestelbon kledij WTC Tielt Sportief 2027.xlsx" }
       ]
