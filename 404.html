@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0yQHEmLJSuj29I779rOHT75+MVMBjFyM4Ot8VSgigf8='; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://formspree.io; form-action 'self' https://formspree.io; base-uri 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" /><meta name="description" content="Deze pagina bestaat niet (meer)." />
   <title>Pagina niet gevonden — WTC Tielt</title>
@@ -12,7 +13,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#0a0d14" />
   <script>(function(){try{var t=localStorage.getItem('wtc-theme');}catch(e){}if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="styles.css?v=20261223" />
+  <link rel="stylesheet" href="styles.css?v=20261223b" />
 </head>
 <body>
   <header class="site-header">
@@ -45,7 +46,7 @@
         <p class="eyebrow">Fout 404</p>
         <h1>Lekke band? <span class="accent">Deze pagina bestaat niet.</span></h1>
         <p class="lead">De pagina die je zoekt is verplaatst of bestaat niet (meer). Geen nood, hier vind je de weg terug.</p>
-        <p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+        <p class="error-actions">
           <a href="index.html" class="btn btn-primary">Naar de homepagina</a>
           <a href="rides.html" class="btn btn-outline">Naar de ritten</a>
         </p>
