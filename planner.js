@@ -54,6 +54,30 @@ var BESTUURSLEDEN = [
     return dag.charAt(0).toUpperCase() + dag.slice(1) + ' ' + d.getDate() + ' ' + MAANDEN[d.getMonth()] + ' ' + d.getFullYear();
   };
 
+  // Vertrekuur volgens het schema op rides.html (wijzigt dat, pas het dan ook hier aan).
+  // Buiten het schema: leeg, en dan staat er geen uur in het bericht.
+  var vertrekuur = function (iso) {
+    var p = iso.split('-'), dag = new Date(+p[0], +p[1] - 1, +p[2]).getDay(), md = p[1] + '-' + p[2];
+    if (dag === 0 && md >= '03-01' && md <= '03-31') return '9u00';
+    if (dag === 0 && md >= '04-01' && md <= '10-15') return '8u30';
+    if (dag === 4 && md >= '04-01' && md <= '09-30') return '19u00';
+    return '';
+  };
+  // Bericht voor WhatsApp (*tekst* is daar vet)
+  var bericht = function (iso) {
+    var uur = vertrekuur(iso);
+    var regels = ['*Ritten ' + titel(iso).toLowerCase() + '*', ''];
+    GROEPEN.forEach(function (g) {
+      var k = plan[iso][g[0]];
+      var r = routes.filter(function (x) { return x.bestand === k.route; })[0];
+      if (!r) return;
+      var wie = k.wie.trim();
+      regels.push('*' + g[0] + ':* ' + [r.naam, r.afstand].filter(Boolean).join(', ') + (wie && wie !== 'Nog te bepalen' ? ' (' + wie + ')' : ''));
+    });
+    regels.push('', 'Vertrek' + (uur ? ' om ' + uur : '') + ' aan Café De Kiste', 'Kaarten en GPX: https://wtctielt.be/rides.html#routes');
+    return regels.join('\n');
+  };
+
   var gegevens = function () {
     var dagen = Object.keys(plan).sort(), regels = [];
     dagen.forEach(function (iso) {
@@ -126,6 +150,24 @@ var BESTUURSLEDEN = [
         rij.appendChild(veld2);
         kaart.appendChild(rij);
       });
+
+      var deel = el('div', 'plan-share');
+      var wa = el('a', 'btn btn-outline btn-sm', 'Deel via WhatsApp');
+      wa.href = 'https://wa.me/';
+      wa.target = '_blank';
+      wa.rel = 'noopener';
+      wa.setAttribute('aria-label', 'Deel ' + titel(iso) + ' via WhatsApp');
+      var melding = el('p', 'muted');
+      melding.setAttribute('role', 'status');
+      wa.addEventListener('click', function (e) {
+        var heeftRoute = GROEPEN.some(function (g) { return routes.some(function (r) { return r.bestand === plan[iso][g[0]].route; }); });
+        melding.textContent = !heeftRoute ? 'Kies eerst minstens één route.' : gewijzigd ? 'Sla eerst je wijzigingen op, zodat het bericht klopt met de site.' : '';
+        if (melding.textContent) { e.preventDefault(); return; }
+        wa.href = 'https://wa.me/?text=' + encodeURIComponent(bericht(iso));
+      });
+      deel.appendChild(wa);
+      deel.appendChild(melding);
+      kaart.appendChild(deel);
       dagenEl.appendChild(kaart);
     });
   };

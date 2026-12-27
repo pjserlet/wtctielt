@@ -560,6 +560,8 @@ p { margin: 0 0 1em; }
 .plan-day-head h3 { margin: 0; }
 .plan-row { display: grid; grid-template-columns: 130px 3fr 2fr; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
 .plan-row .field, .plan-row select, .plan-row input { min-width: 0; width: 100%; margin: 0; }
+.plan-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.plan-share p { margin: 0; }
 .plan-group { font-weight: 700; }
 .plan-group span { display: block; font-size: .85rem; font-weight: 400; }
 .plan-add { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 40px; }
