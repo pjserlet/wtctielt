@@ -10,8 +10,8 @@ window.WTC_RITDAGEN = [
 ];
 
 window.WTC_PLANNING = [
-  { datum: "2027-03-07", groep: "A", route: "WTC Tielt - Moerkerke.gpx", ritverantwoordelijke: "Jakob Verkest" },
-  { datum: "2027-03-07", groep: "B", route: "WTC Tielt - Waregem.gpx", ritverantwoordelijke: "Pieter-Jan Serlet" },
-  { datum: "2027-03-07", groep: "B1", route: "WTC Tielt - Bellem.gpx", ritverantwoordelijke: "Frederik Heinderson" },
-  { datum: "2027-03-07", groep: "C", route: "WTC Tielt - Landegem.gpx", ritverantwoordelijke: "Nog te bepalen" }
+  {"datum":"2027-03-07","groep":"A","route":"WTC Tielt - Moerkerke.gpx","ritverantwoordelijke":"Jakob Verkest"},
+  {"datum":"2027-03-07","groep":"B","route":"WTC Tielt - Waregem.gpx","ritverantwoordelijke":"Pieter-Jan Serlet"},
+  {"datum":"2027-03-07","groep":"B1","route":"WTC Tielt - Bellem.gpx","ritverantwoordelijke":"Frederik Heinderson"},
+  {"datum":"2027-03-07","groep":"C","route":"WTC Tielt - Landegem.gpx","ritverantwoordelijke":"Nog te bepalen"}
 ];

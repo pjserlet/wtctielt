@@ -47,7 +47,7 @@
         <div>
           <p class="eyebrow"><a href="rides.html">← Ritten</a></p>
           <h1>Ritten <span class="accent">planner</span></h1>
-          <p class="lead">Kies per ritdag en per groep een route uit de Ritten Bibliotheek. Alleen wie toegang heeft tot de GitHub van de club kan de planning op de site zetten.</p>
+          <p class="lead">Kies per ritdag en per groep een route uit de Ritten Bibliotheek. Enkel het bestuur kan de planning op de site zetten.</p>
         </div>
         <picture>
           <source srcset="clubtrui-rug.webp" type="image/webp" />
@@ -58,12 +58,22 @@
 
     <section class="section">
       <div class="container">
+        <form class="form plan-login" id="plan-login" hidden>
+          <h2>Aanmelden voor het bestuur</h2>
+          <div class="field"><label for="plan-name">Naam</label><input type="text" id="plan-name" autocomplete="username" required /></div>
+          <div class="field"><label for="plan-password">Wachtwoord</label><input type="password" id="plan-password" autocomplete="current-password" required /></div>
+          <button type="submit" class="btn btn-primary">Aanmelden</button>
+          <p class="plan-status" id="plan-login-status" role="status"></p>
+        </form>
+        <div id="plan-editor" hidden>
         <p class="muted">Een ritverantwoordelijke wordt alleen bewaard als er ook een route gekozen is.</p>
         <div class="plan-days" id="plan-days"></div>
         <form class="plan-add" id="plan-add">
           <div class="field"><label for="plan-date">Nieuwe ritdag</label><input type="date" id="plan-date" required /></div>
           <button type="submit" class="btn btn-outline">Voeg toe</button>
         </form>
+        <div id="plan-direct" hidden><button type="button" class="btn btn-primary btn-lg" id="plan-save">Opslaan</button></div>
+        <div id="plan-manual" hidden>
         <h2>Op de site zetten</h2>
         <ol>
           <li>Kopieer de planning.</li>
@@ -74,8 +84,10 @@
           <button type="button" class="btn btn-primary" id="plan-copy">1. Kopieer de planning</button>
           <a class="btn btn-outline" href="https://github.com/pjserlet/wtctielt/edit/main/routes/planning.js" target="_blank" rel="noopener">2. Open op GitHub</a>
         </div>
-        <p class="plan-status" id="plan-status" role="status"></p>
         <details><summary>Toon de tekst</summary><textarea class="plan-output" id="plan-output" readonly aria-label="Inhoud van routes/planning.js"></textarea></details>
+        </div>
+        <p class="plan-status" id="plan-status" role="status"></p>
+        </div>
         <noscript><p>Zet JavaScript aan om de routes te zien.</p></noscript>
       </div>
     </section>
@@ -98,7 +110,7 @@
   </footer>
   <script src="routes/routes.js?v=20261227b"></script>
   <script src="routes/planning.js?v=20261227b"></script>
-  <script src="planner.js?v=20261227b"></script>
+  <script src="planner.js?v=20261227c"></script>
   <script src="sponsors.js?v=20261205b"></script>
   <script src="script.js?v=20261227b"></script>
 </body>

@@ -1,5 +1,10 @@
 // WTC Tielt — ritten planner: kies per ritdag en groep een route uit de bibliotheek.
-// De planner bewaart zelf niets. Hij maakt de inhoud van routes/planning.js, die je op GitHub plakt.
+//
+// Met OPSLAAN_URL (adres van de Cloudflare Worker uit tools/planning-worker.js) melden bestuursleden
+// zich aan en slaan ze rechtstreeks op. Dat adres moet ook in de Content-Security-Policy (connect-src)
+// van ritten-planner.html staan. Is OPSLAAN_URL leeg, dan kopieer je de planning zelf naar GitHub.
+var OPSLAAN_URL = '';
+
 (function () {
   var dagenEl = document.getElementById('plan-days');
   if (!dagenEl) return;
@@ -19,13 +24,14 @@
     plan[iso] = {};
     GROEPEN.forEach(function (g) { plan[iso][g[0]] = { route: '', wie: '' }; });
   };
-  (window.WTC_RITDAGEN || []).forEach(nieuweDag);
-  (window.WTC_PLANNING || []).forEach(function (p) {
-    if (!plan[p.datum]) nieuweDag(p.datum);
-    p.groep.split(' & ').forEach(function (g) {
-      if (plan[p.datum][g]) plan[p.datum][g] = { route: p.route, wie: p.ritverantwoordelijke || '' };
+  var laadPlan = function (ritdagen, planning) {
+    plan = {};
+    ritdagen.forEach(nieuweDag);
+    planning.forEach(function (p) {
+      if (!plan[p.datum]) nieuweDag(p.datum);
+      if (plan[p.datum][p.groep]) plan[p.datum][p.groep] = { route: p.route, wie: p.ritverantwoordelijke || '' };
     });
-  });
+  };
 
   var el = function (tag, className, text) {
     var n = document.createElement(tag);
@@ -38,21 +44,26 @@
     return dag.charAt(0).toUpperCase() + dag.slice(1) + ' ' + d.getDate() + ' ' + MAANDEN[d.getMonth()] + ' ' + d.getFullYear();
   };
 
-  var schrijf = function () {
+  var gegevens = function () {
     var dagen = Object.keys(plan).sort(), regels = [];
     dagen.forEach(function (iso) {
       GROEPEN.forEach(function (g) {
         var k = plan[iso][g[0]];
         if (!k.route) return;
-        regels.push('  { datum: ' + JSON.stringify(iso) + ', groep: ' + JSON.stringify(g[0]) + ', route: ' + JSON.stringify(k.route) +
-          (k.wie.trim() ? ', ritverantwoordelijke: ' + JSON.stringify(k.wie.trim()) : '') + ' }');
+        var r = { datum: iso, groep: g[0], route: k.route };
+        if (k.wie.trim()) r.ritverantwoordelijke = k.wie.trim();
+        regels.push(r);
       });
     });
+    return { ritdagen: dagen, planning: regels };
+  };
+  var schrijf = function () {
+    var g = gegevens();
+    var lijst = function (x) { return '[\n' + x.map(function (r) { return '  ' + JSON.stringify(r); }).join(',\n') + '\n];\n'; };
     uitvoer.value = '// WTC Tielt — planning: welke route rijdt welke groep op welke ritdag?\n' +
       '// Dit bestand maak je met de planner: https://wtctielt.be/ritten-planner.html\n' +
       '// "route" is de bestandsnaam van een route uit routes/routes.js.\n\n' +
-      'window.WTC_RITDAGEN = [\n' + dagen.map(function (d) { return '  ' + JSON.stringify(d); }).join(',\n') + '\n];\n\n' +
-      'window.WTC_PLANNING = [\n' + regels.join(',\n') + '\n];\n';
+      'window.WTC_RITDAGEN = ' + lijst(g.ritdagen) + '\nwindow.WTC_PLANNING = ' + lijst(g.planning);
   };
   var veranderd = function () { gewijzigd = true; status.textContent = ''; schrijf(); };
 
@@ -94,6 +105,7 @@
         var veld2 = el('div', 'field');
         var wie = el('input');
         wie.type = 'text';
+        wie.maxLength = 80;
         wie.placeholder = 'Ritverantwoordelijke';
         wie.setAttribute('aria-label', 'Ritverantwoordelijke groep ' + g[0] + ', ' + titel(iso));
         wie.value = keuze.wie;
@@ -131,6 +143,60 @@
 
   window.addEventListener('beforeunload', function (e) { if (gewijzigd) { e.preventDefault(); e.returnValue = ''; } });
 
-  teken();
-  schrijf();
+  var editor = document.getElementById('plan-editor');
+  var toonEditor = function (metOpslaan) {
+    teken();
+    schrijf();
+    document.getElementById('plan-direct').hidden = !metOpslaan;
+    document.getElementById('plan-manual').hidden = metOpslaan;
+    editor.hidden = false;
+  };
+
+  if (!OPSLAAN_URL) {
+    laadPlan(window.WTC_RITDAGEN || [], window.WTC_PLANNING || []);
+    toonEditor(false);
+    return;
+  }
+
+  // Rechtstreeks opslaan via de tussendienst
+  var login = document.getElementById('plan-login');
+  var loginStatus = document.getElementById('plan-login-status');
+  var bewaar = document.getElementById('plan-save');
+  var sessie = null; // naam, wachtwoord en versie: enkel in het geheugen van deze pagina
+  var vraag = function (inhoud) {
+    return fetch(OPSLAAN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(inhoud) })
+      .catch(function () { throw new Error('Geen verbinding. Controleer je internet en probeer opnieuw.'); })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok) throw new Error(data.fout || 'Er ging iets mis. Probeer het later opnieuw.');
+          return data;
+        });
+      });
+  };
+  login.hidden = false;
+  login.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var knop = login.querySelector('button');
+    var naam = document.getElementById('plan-name').value, wachtwoord = document.getElementById('plan-password').value;
+    knop.disabled = true;
+    loginStatus.textContent = 'Bezig met aanmelden...';
+    vraag({ actie: 'laden', naam: naam, wachtwoord: wachtwoord }).then(function (data) {
+      sessie = { naam: naam, wachtwoord: wachtwoord, versie: data.versie };
+      laadPlan(data.ritdagen, data.planning);
+      login.hidden = true;
+      toonEditor(true);
+      status.textContent = 'Aangemeld als ' + data.wie + '.';
+    }).catch(function (err) { loginStatus.textContent = err.message; }).then(function () { knop.disabled = false; });
+  });
+  bewaar.addEventListener('click', function () {
+    var g = gegevens(), voor = JSON.stringify(g);
+    bewaar.disabled = true;
+    status.textContent = 'Bezig met opslaan...';
+    vraag({ actie: 'opslaan', naam: sessie.naam, wachtwoord: sessie.wachtwoord, versie: sessie.versie, ritdagen: g.ritdagen, planning: g.planning }).then(function (data) {
+      sessie.versie = data.versie;
+      // Wat tijdens het opslaan nog veranderde, is nog niet bewaard
+      gewijzigd = JSON.stringify(gegevens()) !== voor;
+      status.textContent = 'Opgeslagen. Na een tiental minuten zien bezoekers de nieuwe planning.' + (gewijzigd ? ' Je laatste wijziging is nog niet bewaard.' : '');
+    }).catch(function (err) { status.textContent = 'Niet opgeslagen. ' + err.message; }).then(function () { bewaar.disabled = false; });
+  });
 })();
