@@ -1,9 +1,7 @@
 // WTC Tielt — ritten planner: kies per ritdag en groep een route uit de bibliotheek.
 //
-// Met OPSLAAN_URL (adres van de Cloudflare Worker uit tools/planning-worker.js) melden bestuursleden
-// zich aan en slaan ze rechtstreeks op. Dat adres moet ook in de Content-Security-Policy (connect-src)
-// van ritten-planner.html staan. Is OPSLAAN_URL leeg, dan kopieer je de planning zelf naar GitHub.
-var OPSLAAN_URL = 'https://wtctielt-planning.pj-serlet.workers.dev/';
+// Bestuursleden melden zich aan en slaan rechtstreeks op via de tussendienst (tussendienst.js).
+// Is die uitgeschakeld, dan kopieer je de planning zelf naar GitHub.
 
 // Keuzelijst bij "Ritverantwoordelijke": de bestuursleden. Wijzigt het bestuur, pas dan ook about.html aan.
 var BESTUURSLEDEN = [
@@ -206,7 +204,7 @@ var BESTUURSLEDEN = [
     editor.hidden = false;
   };
 
-  if (!OPSLAAN_URL) {
+  if (!window.WTC_DIENST || !WTC_DIENST.url) {
     laadPlan(window.WTC_RITDAGEN || [], window.WTC_PLANNING || []);
     toonEditor(false);
     return;
@@ -217,16 +215,6 @@ var BESTUURSLEDEN = [
   var loginStatus = document.getElementById('plan-login-status');
   var bewaar = document.getElementById('plan-save');
   var sessie = null; // naam, wachtwoord en versie: enkel in het geheugen van deze pagina
-  var vraag = function (inhoud) {
-    return fetch(OPSLAAN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(inhoud) })
-      .catch(function () { throw new Error('Geen verbinding. Controleer je internet en probeer opnieuw.'); })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          if (!res.ok) throw new Error(data.fout || 'Er ging iets mis. Probeer het later opnieuw.');
-          return data;
-        });
-      });
-  };
   login.hidden = false;
   login.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -234,7 +222,7 @@ var BESTUURSLEDEN = [
     var naam = document.getElementById('plan-name').value, wachtwoord = document.getElementById('plan-password').value;
     knop.disabled = true;
     loginStatus.textContent = 'Bezig met aanmelden...';
-    vraag({ actie: 'laden', naam: naam, wachtwoord: wachtwoord }).then(function (data) {
+    WTC_DIENST.vraag({ actie: 'laden', naam: naam, wachtwoord: wachtwoord }).then(function (data) {
       sessie = { naam: naam, wachtwoord: wachtwoord, versie: data.versie };
       laadPlan(data.ritdagen, data.planning);
       login.hidden = true;
@@ -246,7 +234,7 @@ var BESTUURSLEDEN = [
     var g = gegevens(), voor = JSON.stringify(g);
     bewaar.disabled = true;
     status.textContent = 'Bezig met opslaan...';
-    vraag({ actie: 'opslaan', naam: sessie.naam, wachtwoord: sessie.wachtwoord, versie: sessie.versie, ritdagen: g.ritdagen, planning: g.planning }).then(function (data) {
+    WTC_DIENST.vraag({ actie: 'opslaan', naam: sessie.naam, wachtwoord: sessie.wachtwoord, versie: sessie.versie, ritdagen: g.ritdagen, planning: g.planning }).then(function (data) {
       sessie.versie = data.versie;
       // Wat tijdens het opslaan nog veranderde, is nog niet bewaard
       gewijzigd = JSON.stringify(gegevens()) !== voor;

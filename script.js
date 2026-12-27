@@ -111,6 +111,13 @@
         card.appendChild(lead);
       }
 
+      if (r.auteur && inBibliotheek) {
+        var auteur = document.createElement('p');
+        auteur.className = 'route-lead';
+        auteur.textContent = 'Auteur: ' + r.auteur;
+        card.appendChild(auteur);
+      }
+
       if (r.omschrijving) {
         var desc = document.createElement('p');
         desc.textContent = r.omschrijving;

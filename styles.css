@@ -551,6 +551,12 @@ p { margin: 0 0 1em; }
 .library-filter[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: #fff; }
 .library-count { margin: 0 0 20px; font-weight: 700; color: var(--ink); }
 .library-link { margin: 32px 0 0; }
+.upload { margin-bottom: 32px; }
+.upload-form { max-width: 560px; margin-top: 16px; }
+.upload-form:hover { transform: none; }
+.upload-form[hidden] { display: none; }
+.upload-form h2, .upload-form p { margin: 0; }
+.upload-form input { min-width: 0; width: 100%; }
 /* Ritten planner */
 .plan-login { max-width: 420px; }
 .plan-login[hidden] { display: none; }
