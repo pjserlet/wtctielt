@@ -14,7 +14,7 @@ window.WTC_PLANNING = [
   {"datum":"2027-03-07","groep":"B","route":"WTC Tielt - Waregem.gpx","ritverantwoordelijke":"Pieter-Jan Serlet"},
   {"datum":"2027-03-07","groep":"B1","route":"WTC Tielt - Bellem.gpx","ritverantwoordelijke":"Frederik Heinderson"},
   {"datum":"2027-03-07","groep":"C","route":"WTC Tielt - Landegem.gpx","ritverantwoordelijke":"Nog te bepalen"},
-  {"datum":"2027-03-14","groep":"A","route":"WTC Tielt - Moerkerke.gpx","ritverantwoordelijke":"Arne Chevrolet"},
+  {"datum":"2027-03-14","groep":"A","route":"tielt-zandvoorde.gpx","ritverantwoordelijke":"Arne Chevrolet"},
   {"datum":"2027-03-14","groep":"B","route":"WTC Tielt - Landegem.gpx","ritverantwoordelijke":"Kristof Blancke"},
   {"datum":"2027-03-14","groep":"B1","route":"WTC Tielt - Waregem.gpx","ritverantwoordelijke":"Mario Boldens"},
   {"datum":"2027-03-14","groep":"C","route":"WTC Tielt - Bellem.gpx","ritverantwoordelijke":"Pieter-Jan Serlet"}
