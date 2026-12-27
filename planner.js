@@ -3,7 +3,7 @@
 // Met OPSLAAN_URL (adres van de Cloudflare Worker uit tools/planning-worker.js) melden bestuursleden
 // zich aan en slaan ze rechtstreeks op. Dat adres moet ook in de Content-Security-Policy (connect-src)
 // van ritten-planner.html staan. Is OPSLAAN_URL leeg, dan kopieer je de planning zelf naar GitHub.
-var OPSLAAN_URL = '';
+var OPSLAAN_URL = 'https://wtctielt-planning.pj-serlet.workers.dev/';
 
 (function () {
   var dagenEl = document.getElementById('plan-days');
