@@ -5,6 +5,16 @@
 // van ritten-planner.html staan. Is OPSLAAN_URL leeg, dan kopieer je de planning zelf naar GitHub.
 var OPSLAAN_URL = 'https://wtctielt-planning.pj-serlet.workers.dev/';
 
+// Keuzelijst bij "Ritverantwoordelijke": de bestuursleden. Wijzigt het bestuur, pas dan ook about.html aan.
+var BESTUURSLEDEN = [
+  'Arne Chevrolet',
+  'Frederik Heinderson',
+  'Jakob Verkest',
+  'Kristof Blankce',
+  'Mario Boldens',
+  'Pieter-Jan Serlet'
+];
+
 (function () {
   var dagenEl = document.getElementById('plan-days');
   if (!dagenEl) return;
@@ -103,13 +113,15 @@ var OPSLAAN_URL = 'https://wtctielt-planning.pj-serlet.workers.dev/';
         rij.appendChild(veld);
 
         var veld2 = el('div', 'field');
-        var wie = el('input');
-        wie.type = 'text';
-        wie.maxLength = 80;
-        wie.placeholder = 'Ritverantwoordelijke';
+        var wie = el('select');
+        wie.appendChild(new Option('Kies ritverantwoordelijke', ''));
+        var namen = BESTUURSLEDEN.concat('Nog te bepalen');
+        // Een eerder bewaarde naam die niet (meer) in de lijst staat, blijft behouden
+        if (keuze.wie && namen.indexOf(keuze.wie) === -1) namen.push(keuze.wie);
+        namen.forEach(function (n) { wie.appendChild(new Option(n, n)); });
         wie.setAttribute('aria-label', 'Ritverantwoordelijke groep ' + g[0] + ', ' + titel(iso));
         wie.value = keuze.wie;
-        wie.addEventListener('input', function () { keuze.wie = wie.value; veranderd(); });
+        wie.addEventListener('change', function () { keuze.wie = wie.value; veranderd(); });
         veld2.appendChild(wie);
         rij.appendChild(veld2);
         kaart.appendChild(rij);
