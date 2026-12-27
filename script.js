@@ -22,8 +22,10 @@
   }
 
   // Routes (pagina Ritten): per groep uit routes/routes.js, met GPX-download
+  // en de Ritten Bibliotheek (alle routes samen, elke route één keer)
   var routesList = document.getElementById('routes-list');
-  if (routesList) {
+  var library = document.getElementById('route-library');
+  if (routesList || library) {
     var routeGroups = ['A', 'B', 'B1', 'C'];
     // Een route voor "A & B" staat zowel bij Groep A als bij Groep B
     var hoortBij = function (r, g) { return r.groep === g || (r.groep === 'A & B' && (g === 'A' || g === 'B')); };
@@ -59,7 +61,8 @@
         .catch(function () { mapEl.hidden = true; });
     };
 
-    var routeCard = function (r) {
+    // inBibliotheek: geen ritverantwoordelijke (hoort bij een ritdag) en kaart pas laden als ze in beeld komt
+    var routeCard = function (r, inBibliotheek) {
       var card = document.createElement('article');
       card.className = 'card route-card';
 
@@ -67,7 +70,17 @@
       mapEl.className = 'route-map';
       mapEl.hidden = true;
       card.appendChild(mapEl);
-      routeMap(mapEl, 'routes/' + encodeURIComponent(r.bestand));
+      var laadKaart = function () { routeMap(mapEl, 'routes/' + encodeURIComponent(r.bestand)); };
+      if (inBibliotheek && window.IntersectionObserver) {
+        var kijker = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (e) { return e.isIntersecting; })) return;
+          kijker.disconnect();
+          laadKaart();
+        }, { rootMargin: '300px' });
+        kijker.observe(card);
+      } else {
+        laadKaart();
+      }
 
       var title = document.createElement('h3');
       title.textContent = r.naam;
@@ -81,7 +94,7 @@
         card.appendChild(metaEl);
       }
 
-      if (r.ritverantwoordelijke) {
+      if (r.ritverantwoordelijke && !inBibliotheek) {
         var lead = document.createElement('p');
         lead.className = 'route-lead';
         lead.textContent = r.ritverantwoordelijke;
@@ -135,7 +148,7 @@
 
     // Ritdagen (routes/routes.js: WTC_RITDAGEN): per zondag de routes van elke groep
     var dagen = (window.WTC_RITDAGEN || []).slice().sort();
-    if (dagen.length) {
+    if (routesList && dagen.length) {
       var maanden = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
       var dagNamen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
       var parse = function (iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
@@ -196,8 +209,54 @@
         routesList.parentNode.appendChild(losGrid);
         renderGroups(los, losGrid);
       }
-    } else {
+    } else if (routesList) {
       renderGroups(routes, routesList);
+    }
+
+    // Ritten Bibliotheek: alle routes van de ritdagen + WTC_BIBLIOTHEEK, met filter op afstand
+    if (library) {
+      var gezien = {};
+      var km = function (r) { return parseFloat(String(r.afstand || '').replace(',', '.')) || 0; };
+      var alle = routes.concat(window.WTC_BIBLIOTHEEK || []).filter(function (r) {
+        if (!r || !r.naam || !r.bestand || gezien[r.bestand]) return false;
+        gezien[r.bestand] = true;
+        return true;
+      }).sort(function (a, b) { return km(a) - km(b) || a.naam.localeCompare(b.naam, 'nl'); });
+
+      var kaarten = alle.map(function (r) {
+        var card = routeCard(r, true);
+        library.appendChild(card);
+        return { km: km(r), card: card };
+      });
+
+      var filters = [
+        { label: 'Alle routes', past: function () { return true; } },
+        { label: 'Tot 60 km', past: function (k) { return k > 0 && k <= 60; } },
+        { label: '60 tot 80 km', past: function (k) { return k > 60 && k <= 80; } },
+        { label: 'Meer dan 80 km', past: function (k) { return k > 80; } }
+      ].filter(function (f) { return kaarten.some(function (x) { return f.past(x.km); }); });
+
+      var telling = document.getElementById('library-count');
+      var knoppen = document.getElementById('library-filters');
+      var kies = function (f) {
+        var aantal = 0;
+        kaarten.forEach(function (x) { var ok = f.past(x.km); x.card.hidden = !ok; if (ok) aantal++; });
+        telling.textContent = aantal === 1 ? '1 route' : aantal + ' routes';
+        knoppen.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === f.label ? 'true' : 'false'); });
+      };
+      if (!alle.length) {
+        telling.textContent = 'Er staan nog geen routes in de bibliotheek.';
+      } else {
+        if (filters.length > 2) filters.forEach(function (f) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'library-filter';
+          b.textContent = f.label;
+          b.addEventListener('click', function () { kies(f); });
+          knoppen.appendChild(b);
+        });
+        kies(filters[0]);
+      }
     }
   }
 

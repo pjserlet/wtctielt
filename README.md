@@ -8,6 +8,7 @@ Een statische website voor Wielertoeristenclub Tielt, gebouwd met enkel HTML, CS
 index.html      Landing
 about.html      Over ons / bestuur / tijdlijn
 rides.html      Ritten, niveaus, weekschema
+ritten-bibliotheek.html  Alle routes samen (uit routes/routes.js)
 events.html     Evenementenkalender
 gallery.html    Fotogalerij (placeholder gradients)
 contact.html    Lid worden + contactformulier + FAQ

@@ -542,6 +542,15 @@ p { margin: 0 0 1em; }
 .ride-tab-date { font-size: 1.15rem; font-weight: 800; }
 .ride-date-title { margin: 0 0 20px; font-weight: 700; font-size: 1.05rem; color: var(--ink); }
 .ride-extra-title { margin: 48px 0 16px; }
+/* Ritten Bibliotheek */
+.route-library { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.route-library .route-card[hidden] { display: none; }
+.library-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.library-filter { padding: 10px 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.library-filter:hover { border-color: var(--blue); }
+.library-filter[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: #fff; }
+.library-count { margin: 0 0 20px; font-weight: 700; color: var(--ink); }
+.library-link { margin: 32px 0 0; }
 .level-distance { color: var(--ink-2); font-weight: 600; margin: 0; }
 
 .schedule-table {

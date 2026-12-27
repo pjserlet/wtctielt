@@ -66,3 +66,19 @@ window.WTC_ROUTES = [
     ritverantwoordelijke: "Nog te bepalen"
   }
 ];
+
+// Ritten Bibliotheek (ritten-bibliotheek.html)
+//
+// Alle routes hierboven verschijnen daar vanzelf, elke route één keer.
+// Zet hieronder routes die ENKEL in de bibliotheek moeten staan, dus niet bij een ritdag:
+//
+//   {
+//     naam: "Tielt – Kluisbergen",
+//     bestand: "WTC Tielt - Kluisbergen.gpx",
+//     afstand: "95 km",
+//     hoogtemeters: "800 hm",
+//     omschrijving: "Lus door de Vlaamse Ardennen."
+//   },
+//
+window.WTC_BIBLIOTHEEK = [
+];
