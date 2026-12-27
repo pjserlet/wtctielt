@@ -21,7 +21,7 @@
     });
   }
 
-  // Routes (pagina Ritten): per groep uit routes/routes.js, met GPX-download
+  // Routes (pagina Ritten): routes/planning.js kiest per groep een route uit routes/routes.js
   // en de Ritten Bibliotheek (alle routes samen, elke route één keer)
   var routesList = document.getElementById('routes-list');
   var library = document.getElementById('route-library');
@@ -29,7 +29,16 @@
     var routeGroups = ['A', 'B', 'B1', 'C'];
     // Een route voor "A & B" staat zowel bij Groep A als bij Groep B
     var hoortBij = function (r, g) { return r.groep === g || (r.groep === 'A & B' && (g === 'A' || g === 'B')); };
-    var routes = (window.WTC_ROUTES || []).filter(function (r) { return r && r.naam && r.bestand; });
+    var bibliotheek = (window.WTC_BIBLIOTHEEK || []).filter(function (r) { return r && r.naam && r.bestand; });
+    var routes = [];
+    (window.WTC_PLANNING || []).forEach(function (p) {
+      var r = p && bibliotheek.filter(function (x) { return x.bestand === p.route; })[0];
+      if (!r) return;
+      routes.push({
+        datum: p.datum, groep: p.groep, ritverantwoordelijke: p.ritverantwoordelijke,
+        naam: r.naam, bestand: r.bestand, afstand: r.afstand, hoogtemeters: r.hoogtemeters, omschrijving: r.omschrijving
+      });
+    });
 
     // Kleine kaart van het GPX-bestand (Leaflet + OpenStreetMap)
     var routeMap = function (mapEl, url) {
@@ -213,15 +222,10 @@
       renderGroups(routes, routesList);
     }
 
-    // Ritten Bibliotheek: alle routes van de ritdagen + WTC_BIBLIOTHEEK, met filter op afstand
+    // Ritten Bibliotheek: alle routes uit routes/routes.js, met filter op afstand
     if (library) {
-      var gezien = {};
       var km = function (r) { return parseFloat(String(r.afstand || '').replace(',', '.')) || 0; };
-      var alle = routes.concat(window.WTC_BIBLIOTHEEK || []).filter(function (r) {
-        if (!r || !r.naam || !r.bestand || gezien[r.bestand]) return false;
-        gezien[r.bestand] = true;
-        return true;
-      }).sort(function (a, b) { return km(a) - km(b) || a.naam.localeCompare(b.naam, 'nl'); });
+      var alle = bibliotheek.slice().sort(function (a, b) { return km(a) - km(b) || a.naam.localeCompare(b.naam, 'nl'); });
 
       var kaarten = alle.map(function (r) {
         var card = routeCard(r, true);

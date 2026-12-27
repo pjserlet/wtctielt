@@ -551,6 +551,21 @@ p { margin: 0 0 1em; }
 .library-filter[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: #fff; }
 .library-count { margin: 0 0 20px; font-weight: 700; color: var(--ink); }
 .library-link { margin: 32px 0 0; }
+/* Ritten planner */
+.plan-days { display: grid; gap: 20px; margin-bottom: 32px; }
+.plan-day:hover { transform: none; }
+.plan-day-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.plan-day-head h3 { margin: 0; }
+.plan-row { display: grid; grid-template-columns: 130px 3fr 2fr; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.plan-row .field, .plan-row select, .plan-row input { min-width: 0; width: 100%; margin: 0; }
+.plan-group { font-weight: 700; }
+.plan-group span { display: block; font-size: .85rem; font-weight: 400; }
+.plan-add { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 40px; }
+.plan-add .field { margin: 0; }
+.plan-save { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 12px; }
+.plan-status { min-height: 1.6em; font-weight: 600; }
+.plan-output { width: 100%; height: 280px; margin-top: 12px; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px; }
+@media (max-width: 700px) { .plan-row { grid-template-columns: 1fr; gap: 8px; padding: 14px 0; } }
 .level-distance { color: var(--ink-2); font-weight: 600; margin: 0; }
 
 .schedule-table {

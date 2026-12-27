@@ -9,6 +9,7 @@ index.html      Landing
 about.html      Over ons / bestuur / tijdlijn
 rides.html      Ritten, niveaus, weekschema
 ritten-bibliotheek.html  Alle routes samen (uit routes/routes.js)
+ritten-planner.html      Routes inplannen; maakt routes/planning.js (niet in het menu)
 events.html     Evenementenkalender
 gallery.html    Fotogalerij (placeholder gradients)
 contact.html    Lid worden + contactformulier + FAQ
