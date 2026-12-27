@@ -10,7 +10,7 @@ var BESTUURSLEDEN = [
   'Arne Chevrolet',
   'Frederik Heinderson',
   'Jakob Verkest',
-  'Kristof Blankce',
+  'Kristof Blancke',
   'Mario Boldens',
   'Pieter-Jan Serlet'
 ];
