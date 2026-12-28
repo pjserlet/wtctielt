@@ -12,5 +12,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt – Waregem","bestand":"WTC Tielt - Waregem.gpx","auteur":"WTC Tielt","afstand":"76 km","hoogtemeters":"560 hm"},
   {"naam":"Tielt – Bellem","bestand":"WTC Tielt - Bellem.gpx","auteur":"WTC Tielt","afstand":"60 km","hoogtemeters":"300 hm"},
   {"naam":"Tielt – Landegem","bestand":"WTC Tielt - Landegem.gpx","auteur":"WTC Tielt","afstand":"76 km","hoogtemeters":"410 hm"},
-  {"naam":"Tielt - Zandvoorde","bestand":"tielt-zandvoorde.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"440 hm"}
+  {"naam":"Tielt - Zandvoorde","bestand":"tielt-zandvoorde.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"440 hm"},
+  {"naam":"Tielt - Oudenburg","bestand":"tielt-oudenburg.gpx","auteur":"WTC Tielt","afstand":"90 km","hoogtemeters":"360 hm"}
 ];
