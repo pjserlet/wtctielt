@@ -8,9 +8,9 @@
 // Elke route staat op één regel, met alle namen en waarden tussen dubbele aanhalingstekens (JSON).
 
 window.WTC_BIBLIOTHEEK = [
-  {"naam":"Tielt – Moerkerke","bestand":"WTC Tielt - Moerkerke.gpx","afstand":"88 km","hoogtemeters":"250 hm"},
-  {"naam":"Tielt – Waregem","bestand":"WTC Tielt - Waregem.gpx","afstand":"76 km","hoogtemeters":"560 hm"},
-  {"naam":"Tielt – Bellem","bestand":"WTC Tielt - Bellem.gpx","afstand":"60 km","hoogtemeters":"300 hm"},
-  {"naam":"Tielt – Landegem","bestand":"WTC Tielt - Landegem.gpx","afstand":"76 km","hoogtemeters":"410 hm"},
+  {"naam":"Tielt – Moerkerke","bestand":"WTC Tielt - Moerkerke.gpx","auteur":"WTC Tielt","afstand":"88 km","hoogtemeters":"250 hm"},
+  {"naam":"Tielt – Waregem","bestand":"WTC Tielt - Waregem.gpx","auteur":"WTC Tielt","afstand":"76 km","hoogtemeters":"560 hm"},
+  {"naam":"Tielt – Bellem","bestand":"WTC Tielt - Bellem.gpx","auteur":"WTC Tielt","afstand":"60 km","hoogtemeters":"300 hm"},
+  {"naam":"Tielt – Landegem","bestand":"WTC Tielt - Landegem.gpx","auteur":"WTC Tielt","afstand":"76 km","hoogtemeters":"410 hm"},
   {"naam":"Tielt - Zandvoorde","bestand":"tielt-zandvoorde.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"440 hm"}
 ];
