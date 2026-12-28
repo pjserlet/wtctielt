@@ -27,5 +27,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Kluisbergen","bestand":"tielt-kluisbergen.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"640 hm"},
   {"naam":"Tielt - Ichtegem","bestand":"tielt-ichtegem.gpx","auteur":"WTC Tielt","afstand":"72 km","hoogtemeters":"290 hm"},
   {"naam":"Tielt - Kattenberg","bestand":"tielt-kattenberg.gpx","auteur":"WTC Tielt","afstand":"89 km","hoogtemeters":"590 hm"},
-  {"naam":"Tielt - De Muur van Geraardsbergen","bestand":"tielt-de-muur-van-geraardsbergen.gpx","auteur":"WTC Tielt","afstand":"143 km","hoogtemeters":"1210 hm"}
+  {"naam":"Tielt - De Muur van Geraardsbergen","bestand":"tielt-de-muur-van-geraardsbergen.gpx","auteur":"WTC Tielt","afstand":"143 km","hoogtemeters":"1210 hm"},
+  {"naam":"Tielt - Sluis","bestand":"tielt-sluis.gpx","auteur":"WTC Tielt","afstand":"101 km","hoogtemeters":"420 hm"}
 ];
