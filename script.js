@@ -229,8 +229,9 @@
       renderGroups(routes, routesList);
     }
 
-    // Ritten Bibliotheek: alle routes uit routes/routes.js, met filter op afstand
+    // Ritten Bibliotheek: alle routes uit routes/routes.js, met filter op afstand en 12 routes per pagina
     if (library) {
+      var PER_PAGINA = 12;
       var km = function (r) { return parseFloat(String(r.afstand || '').replace(',', '.')) || 0; };
       var alle = bibliotheek.slice().sort(function (a, b) { return km(a) - km(b) || a.naam.localeCompare(b.naam, 'nl'); });
 
@@ -250,10 +251,41 @@
 
       var telling = document.getElementById('library-count');
       var knoppen = document.getElementById('library-filters');
+      var bladeren = document.getElementById('library-pages');
+
+      var toon = function (gekozen, pagina) {
+        var paginas = Math.ceil(gekozen.length / PER_PAGINA);
+        var begin = (pagina - 1) * PER_PAGINA;
+        var zichtbaar = gekozen.slice(begin, begin + PER_PAGINA);
+        kaarten.forEach(function (x) { x.card.hidden = zichtbaar.indexOf(x) === -1; });
+        telling.textContent = (gekozen.length === 1 ? '1 route' : gekozen.length + ' routes') +
+          (paginas > 1 ? ' · pagina ' + pagina + ' van ' + paginas : '');
+
+        bladeren.textContent = '';
+        bladeren.hidden = paginas < 2;
+        if (paginas < 2) return;
+        var knop = function (tekst, naar, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'library-filter';
+          b.textContent = tekst;
+          if (label) b.setAttribute('aria-label', label);
+          b.disabled = naar < 1 || naar > paginas;
+          if (label && naar === pagina) b.setAttribute('aria-current', 'page');
+          b.addEventListener('click', function () {
+            toon(gekozen, naar);
+            telling.focus({ preventScroll: true });
+            telling.scrollIntoView();
+          });
+          bladeren.appendChild(b);
+        };
+        knop('Vorige', pagina - 1);
+        for (var i = 1; i <= paginas; i++) knop(String(i), i, 'Pagina ' + i);
+        knop('Volgende', pagina + 1);
+      };
+
       var kies = function (f) {
-        var aantal = 0;
-        kaarten.forEach(function (x) { var ok = f.past(x.km); x.card.hidden = !ok; if (ok) aantal++; });
-        telling.textContent = aantal === 1 ? '1 route' : aantal + ' routes';
+        toon(kaarten.filter(function (x) { return f.past(x.km); }), 1);
         knoppen.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === f.label ? 'true' : 'false'); });
       };
       if (!alle.length) {
