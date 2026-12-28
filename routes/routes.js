@@ -34,5 +34,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Machelen","bestand":"tielt-machelen.gpx","auteur":"WTC Tielt","afstand":"51 km","hoogtemeters":"158 hm"},
   {"naam":"Tielt - Dottenijs","bestand":"tielt-dottenijs.gpx","auteur":"WTC Tielt","afstand":"92 km","hoogtemeters":"700 hm"},
   {"naam":"Tielt - Damme","bestand":"tielt-damme.gpx","auteur":"WTC Tielt","afstand":"90 km","hoogtemeters":"270 hm"},
-  {"naam":"Tielt - Nonnenbossen","bestand":"tielt-nonnenbossen.gpx","auteur":"WTC Tielt","afstand":"90 km","hoogtemeters":"460 hm"}
+  {"naam":"Tielt - Nonnenbossen","bestand":"tielt-nonnenbossen.gpx","auteur":"WTC Tielt","afstand":"90 km","hoogtemeters":"460 hm"},
+  {"naam":"Tielt - Ieper","bestand":"tielt-ieper.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"390 hm"}
 ];
