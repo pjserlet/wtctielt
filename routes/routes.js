@@ -32,5 +32,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Sint-Margriete","bestand":"tielt-sint-margriete.gpx","auteur":"WTC Tielt","afstand":"107 km","hoogtemeters":"370 hm"},
   {"naam":"Tielt - Staden","bestand":"tielt-staden.gpx","auteur":"WTC Tielt","afstand":"72 km","hoogtemeters":"290 hm"},
   {"naam":"Tielt - Machelen","bestand":"tielt-machelen.gpx","auteur":"WTC Tielt","afstand":"51 km","hoogtemeters":"158 hm"},
-  {"naam":"Tielt - Dottenijs","bestand":"tielt-dottenijs.gpx","auteur":"WTC Tielt","afstand":"92 km","hoogtemeters":"700 hm"}
+  {"naam":"Tielt - Dottenijs","bestand":"tielt-dottenijs.gpx","auteur":"WTC Tielt","afstand":"92 km","hoogtemeters":"700 hm"},
+  {"naam":"Tielt - Damme","bestand":"tielt-damme.gpx","auteur":"WTC Tielt","afstand":"90 km","hoogtemeters":"270 hm"}
 ];
