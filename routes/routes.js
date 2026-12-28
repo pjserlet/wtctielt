@@ -30,5 +30,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - De Muur van Geraardsbergen","bestand":"tielt-de-muur-van-geraardsbergen.gpx","auteur":"WTC Tielt","afstand":"143 km","hoogtemeters":"1210 hm"},
   {"naam":"Tielt - Sluis","bestand":"tielt-sluis.gpx","auteur":"WTC Tielt","afstand":"101 km","hoogtemeters":"420 hm"},
   {"naam":"Tielt - Sint-Margriete","bestand":"tielt-sint-margriete.gpx","auteur":"WTC Tielt","afstand":"107 km","hoogtemeters":"370 hm"},
-  {"naam":"Tielt - Staden","bestand":"tielt-staden.gpx","auteur":"WTC Tielt","afstand":"72 km","hoogtemeters":"290 hm"}
+  {"naam":"Tielt - Staden","bestand":"tielt-staden.gpx","auteur":"WTC Tielt","afstand":"72 km","hoogtemeters":"290 hm"},
+  {"naam":"Tielt - Machelen","bestand":"tielt-machelen.gpx","auteur":"WTC Tielt","afstand":"51 km","hoogtemeters":"158 hm"}
 ];
