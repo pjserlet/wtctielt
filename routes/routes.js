@@ -16,5 +16,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Oudenburg","bestand":"tielt-oudenburg.gpx","auteur":"WTC Tielt","afstand":"90 km","hoogtemeters":"360 hm"},
   {"naam":"Tielt - Leffinge","bestand":"tielt-leffinge.gpx","auteur":"WTC Tielt","afstand":"104 km","hoogtemeters":"270 hm"},
   {"naam":"Tielt - Diksmuide","bestand":"tielt-diksmuide.gpx","auteur":"WTC Tielt","afstand":"81 km","hoogtemeters":"330 hm"},
-  {"naam":"Tielt - Semmerzake","bestand":"tielt-semmerzake.gpx","auteur":"WTC Tielt","afstand":"82 km","hoogtemeters":"450 hm"}
+  {"naam":"Tielt - Semmerzake","bestand":"tielt-semmerzake.gpx","auteur":"WTC Tielt","afstand":"82 km","hoogtemeters":"450 hm"},
+  {"naam":"Tielt - Schorisse","bestand":"tielt-schorisse.gpx","auteur":"WTC Tielt","afstand":"94 km","hoogtemeters":"780 hm"}
 ];
