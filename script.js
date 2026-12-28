@@ -154,28 +154,45 @@
       target.appendChild(wrap);
     };
 
-    var renderGroups = function (items, target, emptyText) {
+    // groepen (mag weg): groepen die altijd getoond worden; andere groepen alleen als er een route voor is
+    var renderGroups = function (items, target, emptyText, groepen) {
       routeGroups.forEach(function (g) {
-        routeGroup('Groep ' + g, items.filter(function (r) { return hoortBij(r, g); }), target, emptyText);
+        var eigen = items.filter(function (r) { return hoortBij(r, g); });
+        if (groepen && groepen.indexOf(g) === -1 && !eigen.length) return;
+        routeGroup('Groep ' + g, eigen, target, emptyText);
       });
       var others = items.filter(function (r) { return !routeGroups.some(function (g) { return hoortBij(r, g); }); });
       if (others.length) routeGroup('Andere routes', others, target);
     };
 
-    // Ritdagen (routes/routes.js: WTC_RITDAGEN): per zondag de routes van elke groep
+    // Ritdagen (routes/planning.js: WTC_RITDAGEN), per maand: kies een dag en zie de routes van elke groep.
+    // De pagina opent op de eerstvolgende ritdag. Donderdag rijden enkel A en B.
     var dagen = (window.WTC_RITDAGEN || []).slice().sort();
     if (routesList && dagen.length) {
       var maanden = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
       var dagNamen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
       var parse = function (iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
       var vandaag = new Date(); vandaag.setHours(0, 0, 0, 0);
-      var start = dagen.filter(function (d) { return parse(d) >= vandaag; })[0] || dagen[dagen.length - 1];
-
+      var volgende = dagen.filter(function (d) { return parse(d) >= vandaag; })[0];
       var heading = document.getElementById('routes-heading');
-      var eerste = parse(dagen[0]), laatste = parse(dagen[dagen.length - 1]);
-      if (heading && eerste.getMonth() === laatste.getMonth() && eerste.getFullYear() === laatste.getFullYear()) {
-        heading.textContent = 'Routes ' + maanden[eerste.getMonth()] + ' ' + eerste.getFullYear();
-      }
+
+      // Maanden met ritdagen, als "jjjj-mm"
+      var periodes = [];
+      dagen.forEach(function (d) { if (periodes.indexOf(d.slice(0, 7)) === -1) periodes.push(d.slice(0, 7)); });
+
+      var maandKnop = function () {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-outline btn-sm';
+        return b;
+      };
+      var maandNav = document.createElement('div');
+      maandNav.className = 'ride-months';
+      var vorigeKnop = maandKnop(), volgendeKnop = maandKnop();
+      volgendeKnop.classList.add('ride-month-next');
+      maandNav.appendChild(vorigeKnop);
+      maandNav.appendChild(volgendeKnop);
+      routesList.parentNode.insertBefore(maandNav, routesList);
 
       var tabs = document.createElement('div');
       tabs.className = 'ride-tabs';
@@ -185,6 +202,7 @@
 
       var dateTitle = document.createElement('p');
       dateTitle.className = 'ride-date-title';
+      dateTitle.setAttribute('aria-live', 'polite');
       routesList.parentNode.insertBefore(dateTitle, routesList);
 
       var toon = function (iso) {
@@ -196,10 +214,10 @@
           b.setAttribute('aria-selected', actief ? 'true' : 'false');
         });
         routesList.innerHTML = '';
-        renderGroups(routes.filter(function (r) { return r.datum === iso; }), routesList, 'Route volgt nog.');
+        renderGroups(routes.filter(function (r) { return r.datum === iso; }), routesList, 'Route volgt nog.', d.getDay() === 4 ? ['A', 'B'] : null);
       };
 
-      dagen.forEach(function (iso) {
+      var tekenDag = function (iso) {
         var d = parse(iso);
         var b = document.createElement('button');
         b.type = 'button';
@@ -210,8 +228,37 @@
           '<span class="ride-tab-date">' + d.getDate() + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '</span>';
         b.addEventListener('click', function () { toon(iso); });
         tabs.appendChild(b);
-      });
-      toon(start);
+      };
+
+      var toonMaand = function (periode, dag) {
+        var plaats = periodes.indexOf(periode);
+        var naam = function (p) { return maanden[+p.slice(5) - 1] + (p.slice(0, 4) !== periode.slice(0, 4) ? ' ' + p.slice(0, 4) : ''); };
+        var vorige = periodes[plaats - 1], erna = periodes[plaats + 1];
+        if (heading) heading.textContent = 'Routes ' + naam(periode) + ' ' + periode.slice(0, 4);
+        vorigeKnop.hidden = !vorige;
+        volgendeKnop.hidden = !erna;
+        maandNav.hidden = !vorige && !erna;
+        vorigeKnop.textContent = vorige ? '‹ ' + naam(vorige) : '';
+        volgendeKnop.textContent = erna ? naam(erna) + ' ›' : '';
+        vorigeKnop.onclick = function () { toonMaand(vorige); };
+        volgendeKnop.onclick = function () { toonMaand(erna); };
+
+        tabs.innerHTML = '';
+        var inMaand = dagen.filter(function (d) { return d.slice(0, 7) === periode; });
+        inMaand.forEach(tekenDag);
+        toon(dag || (volgende && inMaand.indexOf(volgende) !== -1 ? volgende : inMaand[0]));
+      };
+
+      if (volgende) {
+        toonMaand(volgende.slice(0, 7), volgende);
+      } else {
+        // Alle ritdagen zijn voorbij: geen oude rit openen, wel terug te vinden via de knoppen
+        toonMaand(periodes[periodes.length - 1]);
+        tabs.querySelectorAll('button').forEach(function (b) { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
+        if (heading) heading.textContent = 'Onze routes';
+        dateTitle.textContent = 'De volgende ritten worden binnenkort gepland. Hierboven vind je de vorige ritten.';
+        routesList.innerHTML = '';
+      }
 
       // Routes zonder datum blijven zichtbaar onder de ritdagen
       var los = routes.filter(function (r) { return !r.datum || dagen.indexOf(r.datum) === -1; });

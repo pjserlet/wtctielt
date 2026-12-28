@@ -61,6 +61,14 @@ var BESTUURSLEDEN = [
     if (dag === 4 && md >= '04-01' && md <= '09-30') return '19u00';
     return '';
   };
+  // Donderdag rijden enkel A en B. Een andere groep blijft zichtbaar als er al iets voor ingevuld is.
+  var groepenOp = function (iso) {
+    var p = iso.split('-'), donderdag = new Date(+p[0], +p[1] - 1, +p[2]).getDay() === 4;
+    return GROEPEN.filter(function (g) {
+      var k = plan[iso][g[0]];
+      return !donderdag || g[0] === 'A' || g[0] === 'B' || k.route || k.wie;
+    });
+  };
   // Bericht voor WhatsApp (*tekst* is daar vet)
   var bericht = function (iso) {
     var uur = vertrekuur(iso);
@@ -112,7 +120,7 @@ var BESTUURSLEDEN = [
       kop.appendChild(weg);
       kaart.appendChild(kop);
 
-      GROEPEN.forEach(function (g) {
+      groepenOp(iso).forEach(function (g) {
         var keuze = plan[iso][g[0]];
         var rij = el('div', 'plan-row');
         var naam = el('div', 'plan-group', 'Groep ' + g[0]);
@@ -182,6 +190,45 @@ var BESTUURSLEDEN = [
     status.textContent = titel(iso) + ' toegevoegd.';
   });
 
+  // Maand toevoegen: alle ritdagen van het schema (zie vertrekuur), vanaf vandaag
+  var maandKeuze = document.getElementById('plan-month');
+  var twee = function (n) { return ('0' + n).slice(-2); };
+  var nu = new Date();
+  var vandaag = nu.getFullYear() + '-' + twee(nu.getMonth() + 1) + '-' + twee(nu.getDate());
+  var schemaDagen = function (periode) {
+    var lijst = [];
+    for (var i = 1; i <= new Date(+periode.slice(0, 4), +periode.slice(5), 0).getDate(); i++) {
+      var iso = periode + '-' + twee(i);
+      if (iso >= vandaag && vertrekuur(iso)) lijst.push(iso);
+    }
+    return lijst;
+  };
+  var nieuweDagen = function (periode) { return schemaDagen(periode).filter(function (iso) { return !plan[iso]; }); };
+  var periodes = [];
+  for (var m = 0; m < 12; m++) {
+    var d = new Date(nu.getFullYear(), nu.getMonth() + m, 1);
+    var periode = d.getFullYear() + '-' + twee(d.getMonth() + 1);
+    if (schemaDagen(periode).length) {
+      periodes.push(periode);
+      maandKeuze.appendChild(new Option(MAANDEN[d.getMonth()] + ' ' + d.getFullYear(), periode));
+    }
+  }
+  // Stel de eerste maand voor waarin nog geen enkele ritdag staat
+  var stelMaandVoor = function () {
+    var leeg = periodes.filter(function (x) { return !Object.keys(plan).some(function (iso) { return iso.slice(0, 7) === x; }); })[0];
+    if (leeg) maandKeuze.value = leeg;
+  };
+  document.getElementById('plan-add-month').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var naam = maandKeuze.options[maandKeuze.selectedIndex].text, erbij = nieuweDagen(maandKeuze.value);
+    if (!erbij.length) { status.textContent = 'Alle ritdagen van ' + naam + ' staan al in de planning.'; return; }
+    erbij.forEach(nieuweDag);
+    veranderd();
+    teken();
+    stelMaandVoor();
+    status.textContent = (erbij.length === 1 ? '1 ritdag' : erbij.length + ' ritdagen') + ' toegevoegd voor ' + naam + '. Kies nu de routes en sla daarna op.';
+  });
+
   document.getElementById('plan-copy').addEventListener('click', function () {
     var klaar = function () { gewijzigd = false; status.textContent = 'Gekopieerd. Open nu GitHub en vervang daar de volledige inhoud.'; };
     var zelf = function () {
@@ -198,6 +245,7 @@ var BESTUURSLEDEN = [
   var editor = document.getElementById('plan-editor');
   var toonEditor = function (metOpslaan) {
     teken();
+    stelMaandVoor();
     schrijf();
     document.getElementById('plan-direct').hidden = !metOpslaan;
     document.getElementById('plan-manual').hidden = metOpslaan;
