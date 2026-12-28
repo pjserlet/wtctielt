@@ -24,5 +24,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Hansbeke","bestand":"tielt-hansbeke.gpx","auteur":"WTC Tielt","afstand":"51 km","hoogtemeters":"170 hm"},
   {"naam":"Over Poel- en Pittemberg","bestand":"over-poel-en-pittemberg.gpx","auteur":"WTC Tielt","afstand":"50 km","hoogtemeters":"220 hm"},
   {"naam":"Tielt - Maldegem","bestand":"tielt-maldegem.gpx","auteur":"WTC Tielt","afstand":"79 km","hoogtemeters":"250 hm"},
-  {"naam":"Tielt - Kluisbergen","bestand":"tielt-kluisbergen.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"640 hm"}
+  {"naam":"Tielt - Kluisbergen","bestand":"tielt-kluisbergen.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"640 hm"},
+  {"naam":"Tielt - Ichtegem","bestand":"tielt-ichtegem.gpx","auteur":"WTC Tielt","afstand":"72 km","hoogtemeters":"290 hm"}
 ];
