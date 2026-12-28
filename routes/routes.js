@@ -20,5 +20,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Schorisse","bestand":"tielt-schorisse.gpx","auteur":"WTC Tielt","afstand":"94 km","hoogtemeters":"780 hm"},
   {"naam":"Tielt - Kerkhove","bestand":"tielt-kerkhove.gpx","auteur":"WTC Tielt","afstand":"79 km","hoogtemeters":"470 hm"},
   {"naam":"Tielt - Wevelgem","bestand":"tielt-wevelgem.gpx","auteur":"WTC Tielt","afstand":"73 km","hoogtemeters":"360 hm"},
-  {"naam":"Tielt - Aalbeke","bestand":"tielt-aalbeke.gpx","auteur":"WTC Tielt","afstand":"77 km","hoogtemeters":"310 hm"}
+  {"naam":"Tielt - Aalbeke","bestand":"tielt-aalbeke.gpx","auteur":"WTC Tielt","afstand":"77 km","hoogtemeters":"310 hm"},
+  {"naam":"Tielt - Hansbeke","bestand":"tielt-hansbeke.gpx","auteur":"WTC Tielt","afstand":"51 km","hoogtemeters":"170 hm"}
 ];
