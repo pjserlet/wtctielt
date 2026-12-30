@@ -57,5 +57,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Heestert","bestand":"tielt-heestert.gpx","auteur":"WTC Tielt","afstand":"90 km","hoogtemeters":"510 hm"},
   {"naam":"Tielt - Nevele","bestand":"tielt-nevele.gpx","auteur":"WTC Tielt","afstand":"49 km","hoogtemeters":"230 hm"},
   {"naam":"Tielt - Gits","bestand":"tielt-gits.gpx","auteur":"WTC Tielt","afstand":"50 km","hoogtemeters":"200 hm"},
-  {"naam":"Tielt - Anzegem","bestand":"tielt-anzegem.gpx","auteur":"WTC Tielt","afstand":"65 km","hoogtemeters":"353 hm"}
+  {"naam":"Tielt - Anzegem","bestand":"tielt-anzegem.gpx","auteur":"WTC Tielt","afstand":"65 km","hoogtemeters":"353 hm"},
+  {"naam":"Tielt - Tiegem","bestand":"tielt-tiegem.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"570 hm"}
 ];
