@@ -42,5 +42,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Ouwegem","bestand":"tielt-ouwegem.gpx","auteur":"WTC Tielt","afstand":"81 km","hoogtemeters":"280 hm"},
   {"naam":"Tielt - Koetshoeve","bestand":"tielt-koetshoeve.gpx","auteur":"WTC Tielt","afstand":"81 km","hoogtemeters":"310 hm"},
   {"naam":"Tielt - Geluwe","bestand":"tielt-geluwe.gpx","auteur":"WTC Tielt","afstand":"79 km","hoogtemeters":"330 hm"},
-  {"naam":"Tielt - Waarschoot","bestand":"tielt-waarschoot.gpx","auteur":"WTC Tielt","afstand":"82 km","hoogtemeters":"280 hm"}
+  {"naam":"Tielt - Waarschoot","bestand":"tielt-waarschoot.gpx","auteur":"WTC Tielt","afstand":"82 km","hoogtemeters":"280 hm"},
+  {"naam":"Tielt - Torhout","bestand":"tielt-torhout.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"380 hm"}
 ];
