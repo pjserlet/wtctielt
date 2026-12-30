@@ -62,5 +62,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Nieuwvliet","bestand":"tielt-nieuwvliet.gpx","auteur":"WTC Tielt","afstand":"121 km","hoogtemeters":"208 hm"},
   {"naam":"Openingsrit","bestand":"openingsrit.gpx","auteur":"WTC Tielt","afstand":"68 km","hoogtemeters":"10 hm"},
   {"naam":"Tielt - Gavere","bestand":"tielt-gavere.gpx","auteur":"WTC Tielt","afstand":"87 km","hoogtemeters":"340 hm"},
-  {"naam":"Tielt - Russeignies","bestand":"tielt-russeignies.gpx","auteur":"WTC Tielt","afstand":"91 km","hoogtemeters":"830 hm"}
+  {"naam":"Tielt - Russeignies","bestand":"tielt-russeignies.gpx","auteur":"WTC Tielt","afstand":"91 km","hoogtemeters":"830 hm"},
+  {"naam":"Tielt - Zwevegem","bestand":"tielt-zwevegem.gpx","auteur":"WTC Tielt","afstand":"91 km","hoogtemeters":"284 hm"}
 ];
