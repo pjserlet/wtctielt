@@ -292,7 +292,8 @@
         { label: 'Alle routes', past: function () { return true; } },
         { label: 'Tot 60 km', past: function (k) { return k > 0 && k <= 60; } },
         { label: '60 tot 80 km', past: function (k) { return k > 60 && k <= 80; } },
-        { label: '80 tot 100 km', past: function (k) { return k > 80 && k <= 100; } },
+        { label: '80 tot 90 km', past: function (k) { return k > 80 && k <= 90; } },
+        { label: '90 tot 100 km', past: function (k) { return k > 90 && k <= 100; } },
         { label: 'Meer dan 100 km', past: function (k) { return k > 100; } }
       ].filter(function (f) { return kaarten.some(function (x) { return f.past(x.km); }); });
 
