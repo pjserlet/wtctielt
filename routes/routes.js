@@ -51,5 +51,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Knesselare","bestand":"tielt-knesselare.gpx","auteur":"WTC Tielt","afstand":"58 km","hoogtemeters":"230 hm"},
   {"naam":"Tielt - Ruddervoorde","bestand":"tielt-ruddervoorde.gpx","auteur":"WTC Tielt","afstand":"45 km","hoogtemeters":"190 hm"},
   {"naam":"Neusje van de Zwalm","bestand":"neusje-van-de-zwalm.gpx","auteur":"WTC Tielt","afstand":"102 km","hoogtemeters":"720 hm"},
-  {"naam":"Tielt - Taaienberg","bestand":"tielt-taaienberg.gpx","auteur":"WTC Tielt","afstand":"94 km","hoogtemeters":"790 hm"}
+  {"naam":"Tielt - Taaienberg","bestand":"tielt-taaienberg.gpx","auteur":"WTC Tielt","afstand":"94 km","hoogtemeters":"790 hm"},
+  {"naam":"Mini Ronde van Vlaanderen","bestand":"mini-ronde-van-vlaanderen.gpx","auteur":"WTC Tielt","afstand":"95 km","hoogtemeters":"930 hm"}
 ];
