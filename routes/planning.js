@@ -10,8 +10,8 @@ window.WTC_RITDAGEN = [
 ];
 
 window.WTC_PLANNING = [
-  {"datum":"2027-03-07","groep":"A","route":"tielt-moerkerke.gpx","ritverantwoordelijke":"Jakob Verkest"},
-  {"datum":"2027-03-07","groep":"B","route":"tielt-landegem.gpx","ritverantwoordelijke":"Pieter-Jan Serlet"},
-  {"datum":"2027-03-07","groep":"B1","route":"tielt-bellem.gpx","ritverantwoordelijke":"Frederik Heinderson"},
-  {"datum":"2027-03-07","groep":"C","route":"tielt-hansbeke.gpx","ritverantwoordelijke":"Frederik Heinderson"}
+  {"datum":"2027-03-07","groep":"A","route":"openingsrit.gpx","ritverantwoordelijke":"Jakob Verkest"},
+  {"datum":"2027-03-07","groep":"B","route":"openingsrit.gpx","ritverantwoordelijke":"Pieter-Jan Serlet"},
+  {"datum":"2027-03-07","groep":"B1","route":"openingsrit.gpx","ritverantwoordelijke":"Frederik Heinderson"},
+  {"datum":"2027-03-07","groep":"C","route":"tielt-hansbeke.gpx","ritverantwoordelijke":"Nog te bepalen"}
 ];
