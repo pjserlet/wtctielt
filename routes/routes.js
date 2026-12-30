@@ -49,5 +49,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Kleit","bestand":"tielt-kleit.gpx","auteur":"WTC Tielt","afstand":"68 km","hoogtemeters":"280 hm"},
   {"naam":"Tielt - Wijnendale","bestand":"tielt-wijnendale.gpx","auteur":"WTC Tielt","afstand":"63 km","hoogtemeters":"280 hm"},
   {"naam":"Tielt - Knesselare","bestand":"tielt-knesselare.gpx","auteur":"WTC Tielt","afstand":"58 km","hoogtemeters":"230 hm"},
-  {"naam":"Tielt - Ruddervoorde","bestand":"tielt-ruddervoorde.gpx","auteur":"WTC Tielt","afstand":"45 km","hoogtemeters":"190 hm"}
+  {"naam":"Tielt - Ruddervoorde","bestand":"tielt-ruddervoorde.gpx","auteur":"WTC Tielt","afstand":"45 km","hoogtemeters":"190 hm"},
+  {"naam":"Neusje van de Zwalm","bestand":"neusje-van-de-zwalm.gpx","auteur":"WTC Tielt","afstand":"102 km","hoogtemeters":"720 hm"}
 ];
