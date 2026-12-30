@@ -59,5 +59,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Gits","bestand":"tielt-gits.gpx","auteur":"WTC Tielt","afstand":"50 km","hoogtemeters":"200 hm"},
   {"naam":"Tielt - Anzegem","bestand":"tielt-anzegem.gpx","auteur":"WTC Tielt","afstand":"65 km","hoogtemeters":"353 hm"},
   {"naam":"Tielt - Tiegem","bestand":"tielt-tiegem.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"570 hm"},
-  {"naam":"Tielt - Nieuwvliet","bestand":"tielt-nieuwvliet.gpx","auteur":"WTC Tielt","afstand":"121 km","hoogtemeters":"208 hm"}
+  {"naam":"Tielt - Nieuwvliet","bestand":"tielt-nieuwvliet.gpx","auteur":"WTC Tielt","afstand":"121 km","hoogtemeters":"208 hm"},
+  {"naam":"Openingsrit","bestand":"openingsrit.gpx","auteur":"WTC Tielt","afstand":"68 km","hoogtemeters":"10 hm"}
 ];
