@@ -40,5 +40,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Adegem","bestand":"tielt-adegem.gpx","auteur":"WTC Tielt","afstand":"78 km","hoogtemeters":"270 hm"},
   {"naam":"Tielt - Oude Kwaremont","bestand":"tielt-oude-kwaremont.gpx","auteur":"WTC Tielt","afstand":"85 km","hoogtemeters":"590 hm"},
   {"naam":"Tielt - Ouwegem","bestand":"tielt-ouwegem.gpx","auteur":"WTC Tielt","afstand":"81 km","hoogtemeters":"280 hm"},
-  {"naam":"Tielt - Koetshoeve","bestand":"tielt-koetshoeve.gpx","auteur":"WTC Tielt","afstand":"81 km","hoogtemeters":"310 hm"}
+  {"naam":"Tielt - Koetshoeve","bestand":"tielt-koetshoeve.gpx","auteur":"WTC Tielt","afstand":"81 km","hoogtemeters":"310 hm"},
+  {"naam":"Tielt - Geluwe","bestand":"tielt-geluwe.gpx","auteur":"WTC Tielt","afstand":"79 km","hoogtemeters":"330 hm"}
 ];
