@@ -53,5 +53,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Neusje van de Zwalm","bestand":"neusje-van-de-zwalm.gpx","auteur":"WTC Tielt","afstand":"102 km","hoogtemeters":"720 hm"},
   {"naam":"Tielt - Taaienberg","bestand":"tielt-taaienberg.gpx","auteur":"WTC Tielt","afstand":"94 km","hoogtemeters":"790 hm"},
   {"naam":"Mini Ronde van Vlaanderen","bestand":"mini-ronde-van-vlaanderen.gpx","auteur":"WTC Tielt","afstand":"95 km","hoogtemeters":"930 hm"},
-  {"naam":"Tielt - Bekegem","bestand":"tielt-bekegem.gpx","auteur":"WTC Tielt","afstand":"73 km","hoogtemeters":"280 hm"}
+  {"naam":"Tielt - Bekegem","bestand":"tielt-bekegem.gpx","auteur":"WTC Tielt","afstand":"73 km","hoogtemeters":"280 hm"},
+  {"naam":"Tielt - Heestert","bestand":"tielt-heestert.gpx","auteur":"WTC Tielt","afstand":"90 km","hoogtemeters":"510 hm"}
 ];
