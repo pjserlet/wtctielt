@@ -47,5 +47,6 @@ window.WTC_BIBLIOTHEEK = [
   {"naam":"Tielt - Bovekerke","bestand":"tielt-bovekerke.gpx","auteur":"WTC Tielt","afstand":"79 km","hoogtemeters":"360 hm"},
   {"naam":"Tielt - Wannegem","bestand":"tielt-wannegem.gpx","auteur":"WTC Tielt","afstand":"71 km","hoogtemeters":"420 hm"},
   {"naam":"Tielt - Kleit","bestand":"tielt-kleit.gpx","auteur":"WTC Tielt","afstand":"68 km","hoogtemeters":"280 hm"},
-  {"naam":"Tielt - Wijnendale","bestand":"tielt-wijnendale.gpx","auteur":"WTC Tielt","afstand":"63 km","hoogtemeters":"280 hm"}
+  {"naam":"Tielt - Wijnendale","bestand":"tielt-wijnendale.gpx","auteur":"WTC Tielt","afstand":"63 km","hoogtemeters":"280 hm"},
+  {"naam":"Tielt - Knesselare","bestand":"tielt-knesselare.gpx","auteur":"WTC Tielt","afstand":"58 km","hoogtemeters":"230 hm"}
 ];
